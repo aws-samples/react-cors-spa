@@ -8,11 +8,11 @@ jobs:
     name: checkov-action
     steps:
       - name: Checkout repo
-        uses: actions/checkout@main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Run Checkov action
         id: checkov
-        uses: bridgecrewio/checkov-action@master
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
         with:
           directory: .
           framework: cloudformation
