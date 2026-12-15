@@ -39,3 +39,6 @@ out/
 # MacOS hidden folders
 .DS_Store
 
+
+# TypeScript incremental build info
+*.tsbuildinfo
