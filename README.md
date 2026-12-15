@@ -12,19 +12,21 @@ The REST API used by this application is deployed in an Amazon API Gateway (regi
 
 ## Getting started
 
+Prerequisites: [Node.js](https://nodejs.org/) 22 or 24 (the versions tested in CI) and npm.
+
 In the project directory, run the following command to install all modules:
 `npm install`
 
 To start the application locally and access it on your browser (http://localhost:3000), run the following command:
-`yarn dev`
+`npm run dev`
 
 ## Deploying to AWS
 
 In order to deploy to AWS, you have to take the following steps:
 1. Deploy the CloudFormation Template from the project (`react-cors-spa-stack.yaml`) using AWS CLI or AWS Console
-2. Once your stack is deployed, from the "Output" tab, identify the "APIDomain" value as well as the S3 "Bucket" name
+2. Once your stack is deployed, from the "Output" tab, identify the "APIDomain" value as well as the S3 bucket name ("BucketName")
 3. Copy the CloudFront API domain identified at step 2 and insert it on line 13 of the src/pages/index.tsx file
-4. Build the app (using `yarn build`) for distribution
+4. Build the app (using `npm run build`) for distribution
 5. Upload the content of the `out` folder into the S3 bucket identified at step 2 (Upload also the '_next' subdirectory). Upload `index.html` with a `Cache-Control: no-cache` header, so that CloudFront checks for a new version on every request instead of caching it for 24 hours. The other files have content hashes in their names and can stay cached:
    ```bash
    aws s3 sync out/ s3://<bucket-name>/ --exclude index.html
@@ -37,23 +39,21 @@ In order to deploy to AWS, you have to take the following steps:
 
 In the project directory, you can run:
 
-`yarn dev`
+`npm run dev`
 
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
 The page will reload if you make edits.\
-You will also see any lint errors in the console.
+`npm run build`
 
-`yarn build`
+Builds the app as a static export to the `out` folder.\
+The build is minified and the filenames include content hashes.\
+See [Deploying to AWS](#deploying-to-aws) to publish it.
 
-Builds the app for production to the `out` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+`npm run lint`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Runs ESLint on the project.
 
 ## License
 
