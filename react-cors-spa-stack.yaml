@@ -165,6 +165,11 @@ Resources:
   CFDistributionSPA:
     #checkov:skip=CKV_AWS_68: "For demo purposes and to reduce cost, no WAF is configured"
     Type: 'AWS::CloudFront::Distribution'
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_174
+            comment: "The sample uses the default *.cloudfront.net certificate so it deploys without a custom domain; a TLS 1.2 minimum requires a custom domain and an ACM certificate"
     Properties:
       DistributionConfig:
         Origins:
@@ -190,7 +195,6 @@ Resources:
             ResponseCode: 200
             ResponsePagePath: /index.html
           - ErrorCode: 501
-            ResponseCode: 501
             ErrorCachingMinTTL: 0
         PriceClass: PriceClass_All
         Logging:
@@ -205,6 +209,11 @@ Resources:
   CFDistributionAPI:
     #checkov:skip=CKV_AWS_68: "For demo purposes and to reduce cost, no WAF is configured"
     Type: 'AWS::CloudFront::Distribution'
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_174
+            comment: "The sample uses the default *.cloudfront.net certificate so it deploys without a custom domain; a TLS 1.2 minimum requires a custom domain and an ACM certificate"
     Properties:
       DistributionConfig:
         Origins:
@@ -225,7 +234,6 @@ Resources:
             ViewerProtocolPolicy: redirect-to-https
         CustomErrorResponses:
           - ErrorCode: 501
-            ResponseCode: 501
             ErrorCachingMinTTL: 0
         PriceClass: PriceClass_All
         Logging:
