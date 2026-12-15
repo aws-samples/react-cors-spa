@@ -25,7 +25,12 @@ In order to deploy to AWS, you have to take the following steps:
 2. Once your stack is deployed, from the "Output" tab, identify the "APIDomain" value as well as the S3 "Bucket" name
 3. Copy the CloudFront API domain identified at step 2 and insert it on line 13 of the src/pages/index.tsx file
 4. Build the app (using `yarn build`) for distribution
-5. Upload the content of the `out` folder into the S3 bucket identified at step 2 (Upload also the '_next' subdirectory)
+5. Upload the content of the `out` folder into the S3 bucket identified at step 2 (Upload also the '_next' subdirectory). Upload `index.html` with a `Cache-Control: no-cache` header, so that CloudFront checks for a new version on every request instead of caching it for 24 hours. The other files have content hashes in their names and can stay cached:
+   ```bash
+   aws s3 sync out/ s3://<bucket-name>/ --exclude index.html
+   aws s3 cp out/index.html s3://<bucket-name>/index.html --cache-control no-cache
+   ```
+   If you are updating an application deployed before this change, invalidate the cached `index.html` once: `aws cloudfront create-invalidation --distribution-id <spa-distribution-id> --paths /index.html /`
 6. Access the application through the CloudFront distribution domain identified on the CloudFormation output value named "SPADomain"
 
 ## Available Scripts
