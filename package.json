@@ -11,14 +11,14 @@
   "dependencies": {
     "next": "^15.5.29",
     "react": "^18",
-    "react-dom": "^18",
+    "react-dom": "^19",
     "swr": "^2.2.5"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^20",
     "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "15.5.29",
     "typescript": "^5"
