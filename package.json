@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "next": "^14.2.29",
+    "next": "^15.5.29",
     "react": "^18",
     "react-dom": "^18",
     "swr": "^2.2.5"
@@ -19,7 +19,17 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",
-    "eslint-config-next": "14.2.29",
+    "eslint-config-next": "15.5.29",
     "typescript": "^5"
+  },
+  "resolutions": {
+    "postcss": "^8.5.23",
+    "nanoid": "^3.3.18",
+    "source-map-js": "^1.2.2"
+  },
+  "overrides": {
+    "postcss": "^8.5.23",
+    "nanoid": "^3.3.18",
+    "source-map-js": "^1.2.2"
   }
 }
