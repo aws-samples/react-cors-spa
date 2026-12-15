@@ -2,17 +2,20 @@ name: Checkov
 
 on: [push]
 
+permissions:
+  contents: read
+
 jobs:
   checkov-job:
     runs-on: ubuntu-latest
     name: checkov-action
     steps:
       - name: Checkout repo
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run Checkov action
         id: checkov
-        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12.3151.0
         with:
           directory: .
           framework: cloudformation

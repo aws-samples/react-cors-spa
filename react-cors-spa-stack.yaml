@@ -39,8 +39,6 @@ Resources:
         skip:
           - id: CKV_AWS_59
             comment: "This API is a public MOCK endpoint and does not expose any backend service"
-    DependsOn:
-      - CFDistributionSPA
     Properties:
       ApiKeyRequired: false
       AuthorizationType: NONE
